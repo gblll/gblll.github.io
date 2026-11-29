@@ -43,19 +43,10 @@ function isCurrent(href: string): boolean {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/favicon-light.svg"
-      media="(prefers-color-scheme: light)"
-    />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="/favicon-dark.svg"
-      media="(prefers-color-scheme: dark)"
-    />
+    <link rel="mask-icon" href="/pinned-pulse.svg" color="#24292E" />
+    <link rel="alternate icon" class="js-site-favicon" type="image/png" href="/favicon-v2.png" />
+    <link rel="icon" class="js-site-favicon" type="image/svg+xml" href="/favicon-v2.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {
       SITE.enableWriting && (
         <link
@@ -77,9 +68,29 @@ function isCurrent(href: string): boolean {
     <script is:inline>
       (function () {
         const stored = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const theme = stored || (prefersDark ? 'dark' : 'light');
+        const mq = window.matchMedia('(prefers-color-scheme: dark)');
+        const theme = stored || (mq.matches ? 'dark' : 'light');
         document.documentElement.dataset.theme = theme;
+
+        const syncFavicons = (dark) => {
+          document.querySelectorAll('.js-site-favicon').forEach((el) => {
+            const isPng = el.getAttribute('type') === 'image/png';
+            el.setAttribute(
+              'href',
+              dark
+                ? isPng
+                  ? '/favicon-v2-dark.png'
+                  : '/favicon-v2-dark.svg'
+                : isPng
+                  ? '/favicon-v2.png'
+                  : '/favicon-v2.svg'
+            );
+          });
+        };
+        syncFavicons(mq.matches);
+        if (mq.addEventListener) {
+          mq.addEventListener('change', (e) => syncFavicons(e.matches));
+        }
       })();
     </script>
   </head>
