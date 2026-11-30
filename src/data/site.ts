@@ -140,7 +140,8 @@ export const SITE = {
   languages: 'Chinese (Native), English',
   lastUpdated: 'November 2026',
 
-  // Portrait image (CSS automatically crops circular & converts to monochrome)
+  // Portrait image (set showAvatar: true once your portrait photo is ready in `public/`)
+  showAvatar: false,
   avatar: '/avatar.svg',
   avatarAlt: 'Portrait of Zi-Bin Lin',
 

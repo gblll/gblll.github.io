@@ -26,17 +26,21 @@ const recentPosts = SITE.showWritingOnHome
     </p>
   </header>
 
-  <!-- Bio wrapping right-floated monochrome circular portrait -->
+  <!-- Bio (wraps right-floated monochrome circular portrait when enabled) -->
   <section class="about-body" aria-label="Biography">
-    <div class="profile-float">
-      <img
-        src={SITE.avatar}
-        alt={SITE.avatarAlt}
-        class="profile-avatar"
-        width="265"
-        height="265"
-      />
-    </div>
+    {
+      SITE.showAvatar && SITE.avatar && (
+        <div class="profile-float">
+          <img
+            src={SITE.avatar}
+            alt={SITE.avatarAlt}
+            class="profile-avatar"
+            width="265"
+            height="265"
+          />
+        </div>
+      )
+    }
 
     <div class="bio-copy">
       {SITE.bioHtml.map((html) => <p set:html={html} />)}
