@@ -375,6 +375,62 @@ a:hover {
   margin-bottom: 1.05rem;
 }
 
+.copy-email-link {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.copy-email-link::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 6px);
+  transform: translate(-50%, 4px);
+  padding: 0.24rem 0.56rem;
+  border-radius: 5px;
+  background-color: var(--text);
+  color: var(--bg);
+  font-style: normal;
+  font-size: 0.76rem;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  white-space: nowrap;
+  box-shadow: var(--card-shadow);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+  z-index: 20;
+}
+
+.copy-email-link.align-left::after {
+  left: 0;
+  transform: translate(0, 4px);
+}
+
+.copy-email-link.align-right::after {
+  left: auto;
+  right: 0;
+  transform: translate(0, 4px);
+}
+
+.copy-email-link:hover::after,
+.copy-email-link:focus-visible::after,
+.copy-email-link.copied::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.copy-email-link.align-left:hover::after,
+.copy-email-link.align-left:focus-visible::after,
+.copy-email-link.align-left.copied::after,
+.copy-email-link.align-right:hover::after,
+.copy-email-link.align-right:focus-visible::after,
+.copy-email-link.align-right.copied::after {
+  transform: translate(0, 0);
+}
+
 .home-section {
   margin-top: 2.5rem;
 }

@@ -311,6 +311,58 @@ function isCurrent(href: string): boolean {
         }
         updateNavFade();
       }
+
+      // Click-to-copy email links (copies address cleanly instead of launching mail client)
+      document.querySelectorAll('[data-copy-email]').forEach((el) => {
+        const email = el.getAttribute('data-copy-email');
+        if (!email) return;
+        const defaultTip = el.getAttribute('data-tooltip') || `Copy ${email}`;
+        let resetTimer;
+
+        const alignTooltip = () => {
+          const rect = el.getBoundingClientRect();
+          const nearLeft = rect.left < 115;
+          const nearRight = window.innerWidth - rect.right < 115;
+          el.classList.toggle('align-left', nearLeft && !nearRight);
+          el.classList.toggle('align-right', nearRight && !nearLeft);
+        };
+
+        el.addEventListener('mouseenter', alignTooltip);
+        el.addEventListener('focus', alignTooltip);
+
+        el.addEventListener('click', async (e) => {
+          e.preventDefault();
+          alignTooltip();
+          let ok = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(email);
+              ok = true;
+            } catch {}
+          }
+          if (!ok) {
+            const ta = document.createElement('textarea');
+            ta.value = email;
+            ta.setAttribute('readonly', '');
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand('copy');
+            } catch {}
+            document.body.removeChild(ta);
+          }
+
+          clearTimeout(resetTimer);
+          el.setAttribute('data-tooltip', `Copied: ${email}`);
+          el.classList.add('copied');
+          resetTimer = setTimeout(() => {
+            el.classList.remove('copied');
+            el.setAttribute('data-tooltip', defaultTip);
+          }, 1800);
+        });
+      });
     </script>
 
     {
