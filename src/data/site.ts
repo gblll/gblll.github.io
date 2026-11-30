@@ -186,8 +186,8 @@ export const SITE = {
   // Clean Title-Case top navigation
   nav: [
     { label: 'About', href: '/' },
-    { label: 'Publications', href: '/publications/' },
     { label: 'Research', href: '/research/' },
+    { label: 'Publications', href: '/publications/' },
     { label: 'Biography', href: '/biography/' },
     { label: 'News', href: '/news/' },
     // { label: 'Writing', href: '/writing/' }, // Temporarily hidden (rename src/pages/_writing -> writing to re-enable)
