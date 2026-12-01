@@ -249,10 +249,11 @@ function isCurrent(href: string): boolean {
 
         transition.ready
           .then(() => {
+            const goingDark = next === 'dark';
             document.documentElement.animate(
               [
-                { clipPath: 'inset(0 0 100% 0)' },
-                { clipPath: 'inset(0 0 0% 0)' },
+                { clipPath: goingDark ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' },
+                { clipPath: 'inset(0% 0% 0% 0%)' },
               ],
               {
                 duration: 480,
