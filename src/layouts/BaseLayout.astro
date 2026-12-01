@@ -224,52 +224,13 @@ function isCurrent(href: string): boolean {
     </button>
 
     <script is:inline>
-      // Theme toggle with smooth top-to-bottom curtain wipe (View Transitions API)
+      // Theme toggle (crisp instant switch)
       const themeToggle = document.getElementById('theme-toggle');
-      let themeTransitionSeq = 0;
       themeToggle?.addEventListener('click', () => {
         const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
         const next = current === 'dark' ? 'light' : 'dark';
-        const applyTheme = () => {
-          document.documentElement.dataset.theme = next;
-          localStorage.setItem('theme', next);
-        };
-
-        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (prefersReducedMotion || typeof document.startViewTransition !== 'function') {
-          applyTheme();
-          return;
-        }
-
-        const seq = ++themeTransitionSeq;
-        document.documentElement.classList.add('theme-transitioning');
-        const transition = document.startViewTransition(() => {
-          applyTheme();
-        });
-
-        transition.ready
-          .then(() => {
-            const goingDark = next === 'dark';
-            document.documentElement.animate(
-              [
-                { clipPath: goingDark ? 'inset(0% 0% 100% 0%)' : 'inset(100% 0% 0% 0%)' },
-                { clipPath: 'inset(0% 0% 0% 0%)' },
-              ],
-              {
-                duration: 480,
-                easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
-                fill: 'both',
-                pseudoElement: '::view-transition-new(root)',
-              }
-            );
-          })
-          .catch(() => {});
-
-        transition.finished.finally(() => {
-          if (seq === themeTransitionSeq) {
-            document.documentElement.classList.remove('theme-transitioning');
-          }
-        });
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('theme', next);
       });
 
       // Back to top button visibility
