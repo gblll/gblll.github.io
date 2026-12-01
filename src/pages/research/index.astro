@@ -52,7 +52,9 @@ const isVideoAsset = (src: string) => /\.(mp4|webm)(?:[?#].*)?$/i.test(src);
                       'research-thumb',
                       { 'research-thumb--cover': project.thumbnailFit === 'cover' },
                     ]}
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
                   />
                 )}
               </div>
@@ -102,7 +104,9 @@ const isVideoAsset = (src: string) => /\.(mp4|webm)(?:[?#].*)?$/i.test(src);
                       'research-thumb',
                       { 'research-thumb--cover': project.thumbnailFit === 'cover' },
                     ]}
-                    loading="lazy"
+                    loading="eager"
+                    decoding="async"
+                    fetchpriority="high"
                   />
                 )}
               </div>

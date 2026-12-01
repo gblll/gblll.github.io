@@ -28,6 +28,9 @@ const {
 
 const canonicalURL = new URL(canonicalPath, SITE.url);
 const currentPath = Astro.url.pathname;
+const researchThumbnails = SITE.research
+  .map((p) => p.thumbnail)
+  .filter((src) => !/\.(mp4|webm)(?:[?#].*)?$/i.test(src));
 
 function isCurrent(href: string): boolean {
   if (href === '/') return currentPath === '/';
@@ -116,6 +119,11 @@ function isCurrent(href: string): boolean {
                 href={item.href}
                 class="nav-link"
                 aria-current={isCurrent(item.href) ? 'page' : undefined}
+                data-prefetch-images={
+                  item.href === '/research/' && !currentPath.startsWith('/research/')
+                    ? JSON.stringify(researchThumbnails)
+                    : undefined
+                }
               >
                 {item.label}
               </a>
@@ -363,6 +371,29 @@ function isCurrent(href: string): boolean {
           }, 1800);
         });
       });
+
+      // Warm up Research thumbnail cache on nav hover/touch/focus (works in Safari & Chrome)
+      const saveData = navigator.connection && navigator.connection.saveData;
+      if (!saveData) {
+        document.querySelectorAll('a[data-prefetch-images]').forEach((link) => {
+          let warmed = false;
+          const warm = () => {
+            if (warmed) return;
+            warmed = true;
+            try {
+              const urls = JSON.parse(link.getAttribute('data-prefetch-images') || '[]');
+              urls.forEach((src) => {
+                const img = new Image();
+                img.decoding = 'async';
+                img.src = src;
+              });
+            } catch {}
+          };
+          link.addEventListener('pointerenter', warm, { once: true, passive: true });
+          link.addEventListener('touchstart', warm, { once: true, passive: true });
+          link.addEventListener('focus', warm, { once: true });
+        });
+      }
     </script>
 
     {

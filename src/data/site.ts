@@ -885,7 +885,7 @@ export const SITE = {
         'Subwavelength 3D musculoskeletal imaging via a 2,048-element circular meta-array and sound-sheet tomography',
       status: 'completed',
       roleLine: 'Ph.D. Research · Huazhong University of Science and Technology',
-      thumbnail: '/projects/sound-sheet-usct.png',
+      thumbnail: '/projects/sound-sheet-usct.webp',
       bodyHtml: [
         'Conventional handheld 2D ultrasound suffers from operator dependence and a narrow field of view, whereas volumetric ultrasound computed tomography (USCT) is often limited by out-of-plane elevational blurring and incomplete angular coverage across complex anatomy. To address these bottlenecks, we developed an active, programmable <strong>2,048-element circular meta-array</strong> integrating engineered acoustic metalenses that shape out-of-plane elevation beams into a thin, collimated <strong>sound sheet</strong> while maintaining wide-angle in-plane radiation.',
         'Coupling lens-based sound-sheet beamforming and 3D hydrophone field characterization with full-matrix multi-channel RF data processing and coherence-weighted <strong>delay-multiply-and-sum (DMAS)</strong> image reconstruction, the platform achieves subwavelength resolution (~0.8&lambda;) with homogeneous omnidirectional coverage across a large imaging aperture. Sequential slice acquisition and 3D volumetric rendering in MATLAB and Amira enabled high-contrast imaging of structured phantoms and human musculoskeletal structures, demonstrating practical integration of acoustic wavefront engineering with medical ultrasound tomography.',
@@ -901,7 +901,7 @@ export const SITE = {
         'Reconfigurable flexible PVDF transducer and stretchable metalens for varifocal imaging and energy harvesting',
       status: 'completed',
       roleLine: 'Ph.D. Research · Huazhong University of Science and Technology',
-      thumbnail: '/projects/echo-vision.png',
+      thumbnail: '/projects/echo-vision.webp',
       bodyHtml: [
         'Compact ultrasonic devices for wearable sensing, soft robotics, and underwater exploration typically rely on rigid piezoceramics, fixed-focus lenses, and external wired power, forcing a trade-off between multi-depth imaging adaptability and energy autonomy. Inspired by biological ocular accommodation, we developed Echo-vision, a mechanically reconfigurable ultrasonic platform integrating a broadband <strong>flexible PVDF transducer</strong> (with tungsten/PDMS composite backing and PDMS encapsulation), a radially <strong>stretchable acoustic metalens</strong>, and a mechanical iris.',
         'Three-dimensional hydrophone mapping (Precision Acoustics UMS) and pulse-echo experiments (JSR DPR300 and S-Sharp Prodigy) demonstrated continuous <strong>focal tuning from 10 to 20 mm</strong> and multi-depth varifocal echo imaging with subwavelength lateral resolution. Paired with a dedicated acoustic energy-harvesting mode that charges storage capacitors—alongside complementary phase-reversal Fresnel zone plate focusing for efficient waterborne wave-to-electrical conversion—this platform establishes a compact, dual-function architecture for self-powered ultrasonic sensing and imaging.',
@@ -918,7 +918,7 @@ export const SITE = {
       status: 'completed',
       roleLine:
         'Principal Investigator & Ph.D. Research · Huazhong University of Science and Technology',
-      thumbnail: '/projects/manifold-holography.jpg',
+      thumbnail: '/projects/manifold-holography.webp',
       thumbnailFit: 'cover',
       bodyHtml: [
         'Shaping high-frequency ultrasonic fields into complex volumetric patterns or subwavelength focal spots with conventional 3D-printed phase plates is constrained by microfabrication tolerances, acoustic attenuation, single-plane bandwidth limits, and strong super-oscillatory sidelobes. Supported in part as Principal Investigator by the Fundamental Research Funds for the Central Universities, we developed inverse-design frameworks combining <strong>forward angular-spectrum optimization</strong> and <strong>MATLAB–COMSOL genetic algorithms</strong> to engineer ultrathin binary amplitude metasurfaces and planar acoustic metalenses for precision wavefront control.',
