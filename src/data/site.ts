@@ -152,6 +152,9 @@ export const SITE = {
   // Cloudflare Web Analytics public beacon token (active in production builds only)
   cloudflareAnalyticsToken: 'f5e6bff78cba4633909c3fae8b1a9cb9',
 
+  // First-party Cloudflare Worker + D1 regional/city analytics endpoint (production only)
+  geoStatsEndpoint: 'https://api.gblll.com/e',
+
   // SEO metadata
   title: 'Zi-Bin Lin, PhD',
   description:

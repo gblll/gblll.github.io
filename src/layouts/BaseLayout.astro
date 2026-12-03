@@ -406,5 +406,40 @@ function isCurrent(href: string): boolean {
         />
       )
     }
+
+    {
+      import.meta.env.PROD && SITE.geoStatsEndpoint && (
+        <script is:inline define:vars={{ geoEndpoint: SITE.geoStatsEndpoint }}>
+          (function () {
+            try {
+              if (location.hostname !== 'gblll.com') return;
+              var sid = '';
+              try {
+                sid = sessionStorage.getItem('_gs') || '';
+                if (!sid) {
+                  sid = (crypto && crypto.randomUUID)
+                    ? crypto.randomUUID()
+                    : String(Date.now()) + String(Math.random()).slice(2, 10);
+                  sessionStorage.setItem('_gs', sid);
+                }
+              } catch (e) {}
+              var body = JSON.stringify({
+                p: location.pathname || '/',
+                r: document.referrer || '',
+                s: sid
+              });
+              if (navigator.sendBeacon) {
+                navigator.sendBeacon(
+                  geoEndpoint,
+                  new Blob([body], { type: 'text/plain;charset=UTF-8' })
+                );
+              } else {
+                fetch(geoEndpoint, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+              }
+            } catch (e) {}
+          })();
+        </script>
+      )
+    }
   </body>
 </html>
