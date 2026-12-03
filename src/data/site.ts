@@ -235,7 +235,7 @@ export const SITE = {
   // Full News Archive (homepage shows the newest `homeNewsLimit` items)
   news: [
     {
-      date: 'Dec 3, 2026',
+      date: 'Nov 27, 2026',
       contentHtml:
         'Launched my new personal academic website at <a href="https://gblll.com">gblll.com</a>!',
     },
