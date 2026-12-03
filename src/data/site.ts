@@ -138,7 +138,7 @@ export const SITE = {
   affiliationUrl: 'https://english.hust.edu.cn/',
   location: 'Wuhan, P.R. China',
   languages: 'Chinese (Native), English',
-  lastUpdated: 'November 2026',
+  lastUpdated: 'December 2026',
 
   // Portrait image (set showAvatar: true once your portrait photo is ready in `public/`)
   showAvatar: false,
@@ -234,6 +234,11 @@ export const SITE = {
 
   // Full News Archive (homepage shows the newest `homeNewsLimit` items)
   news: [
+    {
+      date: 'Dec 3, 2026',
+      contentHtml:
+        'Launched my new personal academic website at <a href="https://gblll.com">gblll.com</a>!',
+    },
     {
       date: 'Jun 30, 2026',
       contentHtml:
