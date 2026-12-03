@@ -46,9 +46,9 @@ function isCurrent(href: string): boolean {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalURL} />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="icon" class="js-site-favicon" type="image/png" sizes="64x64" href="/favicon-v2.png" />
     <link rel="icon" class="js-site-favicon" type="image/svg+xml" href="/favicon-v2.svg" />
+    <link rel="icon" class="js-site-favicon" type="image/png" sizes="64x64" href="/favicon-v2.png" />
+    <link rel="icon" class="js-site-favicon" type="image/x-icon" href="/favicon.ico" sizes="any" />
     <link rel="mask-icon" href="/pinned-pulse.svg" color="#24292E" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {
@@ -78,17 +78,14 @@ function isCurrent(href: string): boolean {
 
         const syncFavicons = (dark) => {
           document.querySelectorAll('.js-site-favicon').forEach((el) => {
-            const isPng = el.getAttribute('type') === 'image/png';
-            el.setAttribute(
-              'href',
-              dark
-                ? isPng
-                  ? '/favicon-v2-dark.png'
-                  : '/favicon-v2-dark.svg'
-                : isPng
-                  ? '/favicon-v2.png'
-                  : '/favicon-v2.svg'
-            );
+            const type = el.getAttribute('type');
+            if (type === 'image/png') {
+              el.setAttribute('href', dark ? '/favicon-v2-dark.png' : '/favicon-v2.png');
+            } else if (type === 'image/x-icon') {
+              el.setAttribute('href', dark ? '/favicon-dark.ico' : '/favicon.ico');
+            } else {
+              el.setAttribute('href', dark ? '/favicon-v2-dark.svg' : '/favicon-v2.svg');
+            }
           });
         };
         syncFavicons(mq.matches);
