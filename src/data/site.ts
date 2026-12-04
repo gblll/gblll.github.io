@@ -353,7 +353,7 @@ export const SITE = {
         'Ming Yuchi',
         'Xue-Feng Zhu',
       ],
-      coFirstAuthors: ['Qiu-De Zhang', 'Zi-Bin Lin'],
+      coFirstAuthors: ['Qiu-De Zhang', 'Zi-Bin Lin', 'Zhuo Chen'],
       correspondingAuthors: ['Yu-Gui Peng', 'Ming Yuchi', 'Xue-Feng Zhu'],
       venue: 'Advanced Science',
       volumeInfo: '13(39), e20560',
@@ -589,7 +589,7 @@ export const SITE = {
       id: 'lin2023metalens',
       title: 'Design of functional ultra-thin ultrasonic planar meta-lens based on genetic algorithm',
       authors: ['Zi-Bin Lin', 'Shao-Bo Zhu', 'Yu-Gui Peng', 'Xue-Feng Zhu'],
-      correspondingAuthors: ['Yu-Gui Peng', 'Xue-Feng Zhu'],
+      correspondingAuthors: ['Shao-Bo Zhu', 'Xue-Feng Zhu'],
       venue: 'Chinese Science Bulletin',
       volumeInfo: '68(26), 3464–3471',
       year: 2023,
@@ -854,33 +854,33 @@ export const SITE = {
   research: [
     {
       slug: 'wearable-transcranial-ultrasound',
-      title: 'Wearable & Self-Powered Flexible Transcranial Ultrasound',
+      title: 'Wearable & Flexible Transcranial Ultrasound',
       subtitle:
-        'Self-powered flexible ultrasonic devices and experimental field characterization for wearable transcranial focusing.',
+        'Conformable ultrasonic transducers and acoustic field characterization for transcranial focusing.',
       summary:
-        'Self-powered flexible ultrasonic devices and experimental field characterization for wearable transcranial focusing',
+        'Conformable, self-powered ultrasonic devices and experimental field characterization for wearable transcranial focusing',
       status: 'ongoing',
       roleLine: 'Researcher · Huazhong University of Science and Technology',
       thumbnail: '/projects/transcranial-ultrasound.svg',
       bodyHtml: [
-        'Non-invasive transcranial focused ultrasound offers a promising route for neuromodulation and brain therapy, yet strong phase aberration and attenuation across the curved human skull—combined with the bulk and rigidity of conventional transducers—limit conformal coupling and wearable deployment.',
-        'This ongoing project focuses on developing <strong>self-powered flexible ultrasonic devices</strong> for conformal transcranial focusing and wavefront modulation, alongside <strong>experimental acoustic-field characterization</strong> of <strong>wearable transcranial ultrasound helmet systems</strong> to evaluate intracranial focusing quality and multi-element wavefield control.',
+        'Transcranial focused ultrasound provides a non-invasive route for neuromodulation and brain therapy, yet strong phase aberration and attenuation across the curved, heterogeneous human skull make reliable focusing difficult. Conventional setups also rely on bulky, rigid transducers and water-bath coupling, restricting use to fixed laboratory or clinical settings.',
+        'Building on flexible piezoelectric-elastomer device fabrication and passive wavefront control, this ongoing work explores conformable, self-powered ultrasonic transducers for transcranial focusing, alongside hydrophone-based acoustic field characterization of multi-element wearable helmet prototypes across skull phantoms.',
       ],
       keyPublicationIds: [],
     },
     {
       slug: '4d-ice-metalens-optimization',
-      title: 'Acoustic Metalens & Front-End Optimization for 4D ICE',
+      title: 'Acoustic Metalens Optimization for 4D ICE',
       subtitle:
-        'Acoustic metalens design and wavefront optimization for catheter-based 4D intracardiac echocardiography.',
+        'Miniature acoustic lens design for catheter-based 4D intracardiac echocardiography.',
       summary:
-        'Acoustic metalens optimization for deeper focusing and higher SNR in 4D intracardiac echocardiography',
+        'Miniature acoustic metalens optimization to improve deep-field focusing and SNR in 4D intracardiac echocardiography',
       status: 'ongoing',
       roleLine: 'Technical Consultant · Shenzhen CardioACC Ltd.',
       thumbnail: '/projects/4d-ice-metalens.svg',
       bodyHtml: [
-        'Four-dimensional intracardiac echocardiography (4D ICE) provides real-time volumetric imaging from within the heart to guide structural cardiac interventions, but millimeter-scale catheter footprints impose strict physical limits on aperture size, lens thickness, and acoustic attenuation.',
-        'In this ongoing industry collaboration, we design and optimize <strong>miniature acoustic metalenses</strong> and front-end wavefront profiles for 4D ICE probes, aiming to improve <strong>focusing at greater depths</strong> and increase the <strong>signal-to-noise ratio (SNR)</strong> under practical hardware constraints.',
+        'Catheter-based four-dimensional intracardiac echocardiography (4D ICE) enables real-time volumetric imaging from within the heart during structural cardiac interventions. Packing a two-dimensional matrix array inside a millimeter-scale catheter tip, however, strictly limits the active aperture, leading to rapid beam divergence and reduced signal-to-noise ratio (SNR) at deeper cardiac targets.',
+        'In this ongoing industry collaboration, we model and optimize miniature acoustic metalenses at the probe aperture to improve deep-field focusing and echo SNR within tight catheter thickness, bandwidth, and attenuation constraints.',
       ],
       keyPublicationIds: [],
     },
@@ -888,15 +888,15 @@ export const SITE = {
       slug: 'sound-sheet-ultrasound-tomography',
       title: '3D Sound-Sheet Ultrasound Tomography',
       subtitle:
-        'Active 2,048-channel circular meta-array combining sound-sheet beam shaping, full-matrix capture, and DMAS reconstruction.',
+        'A 2,048-channel circular meta-array with cylindrical acoustic lenses for 3D musculoskeletal ultrasound tomography.',
       summary:
-        'Subwavelength 3D musculoskeletal imaging via a 2,048-element circular meta-array and sound-sheet tomography',
+        '2,048-channel circular meta-array with sound-sheet beam shaping and DMAS reconstruction for 3D musculoskeletal imaging',
       status: 'completed',
       roleLine: 'Ph.D. Research · Huazhong University of Science and Technology',
       thumbnail: '/projects/sound-sheet-usct.webp',
       bodyHtml: [
-        'Conventional handheld 2D ultrasound suffers from operator dependence and a narrow field of view, whereas volumetric ultrasound computed tomography (USCT) is often limited by out-of-plane elevational blurring and incomplete angular coverage across complex anatomy. To address these bottlenecks, we developed an active, programmable <strong>2,048-element circular meta-array</strong> integrating engineered acoustic metalenses that shape out-of-plane elevation beams into a thin, collimated <strong>sound sheet</strong> while maintaining wide-angle in-plane radiation.',
-        'Coupling lens-based sound-sheet beamforming and 3D hydrophone field characterization with full-matrix multi-channel RF data processing and coherence-weighted <strong>delay-multiply-and-sum (DMAS)</strong> image reconstruction, the platform achieves subwavelength resolution (~0.8&lambda;) with homogeneous omnidirectional coverage across a large imaging aperture. Sequential slice acquisition and 3D volumetric rendering in MATLAB and Amira enabled high-contrast imaging of structured phantoms and human musculoskeletal structures, demonstrating practical integration of acoustic wavefront engineering with medical ultrasound tomography.',
+        'Conventional linear and convex ultrasound probes have a restricted angular view and operator-dependent variability, whereas circular ultrasound computed tomography (USCT) systems often face trade-offs among channel count, out-of-plane elevational slice thickness, and acquisition time. To address this, we developed an active, programmable 2,048-channel circular meta-array (eight 256-element segments operating at 2.5 MHz) integrated with molded silicone cylindrical acoustic lenses. Each element radiates a wide-angle (~80&deg;) point-like wave in the horizontal plane while confining the vertical beam into a thin sound sheet (~1 mm, or ~3.5&lambda;).',
+        'Combining full-matrix echo acquisition with coherence-weighted delay-multiply-and-sum (DMAS) beamforming, the system achieves ~0.8&lambda; in-plane resolution across an imaging depth exceeding 350&lambda;, with single-slice acquisition and reconstruction completed in ~0.125 s. Sequentially stacking cross-sectional slices reconstructs 3D wire phantoms, fine 3D-printed structures, and <em>in vivo</em> human limb soft tissues and musculoskeletal anatomy.',
       ],
       keyPublicationIds: ['zhang2026sound'],
     },
@@ -904,33 +904,32 @@ export const SITE = {
       slug: 'echo-vision-flexible-ultrasound',
       title: 'Echo-Vision Flexible Ultrasonic Platform',
       subtitle:
-        'Bio-inspired ocular platform uniting a broadband PVDF transducer, stretchable metalens, and mechanical iris.',
+        'Mechanically reconfigurable PVDF transducer, stretchable metalens, and iris for acoustic energy harvesting and varifocal echo imaging.',
       summary:
-        'Reconfigurable flexible PVDF transducer and stretchable metalens for varifocal imaging and energy harvesting',
+        'Dual-mode ultrasonic platform combining a flexible PVDF source, stretchable metalens, and mechanical iris for energy harvesting and varifocal imaging',
       status: 'completed',
       roleLine: 'Ph.D. Research · Huazhong University of Science and Technology',
       thumbnail: '/projects/echo-vision.webp',
       bodyHtml: [
-        'Compact ultrasonic devices for wearable sensing, soft robotics, and underwater exploration typically rely on rigid piezoceramics, fixed-focus lenses, and external wired power, forcing a trade-off between multi-depth imaging adaptability and energy autonomy. Inspired by biological ocular accommodation, we developed Echo-vision, a mechanically reconfigurable ultrasonic platform integrating a broadband <strong>flexible PVDF transducer</strong> (with tungsten/PDMS composite backing and PDMS encapsulation), a radially <strong>stretchable acoustic metalens</strong>, and a mechanical iris.',
-        'Three-dimensional hydrophone mapping (Precision Acoustics UMS) and pulse-echo experiments (JSR DPR300 and S-Sharp Prodigy) demonstrated continuous <strong>focal tuning from 10 to 20 mm</strong> and multi-depth varifocal echo imaging with subwavelength lateral resolution. Paired with a dedicated acoustic energy-harvesting mode that charges storage capacitors—alongside complementary phase-reversal Fresnel zone plate focusing for efficient waterborne wave-to-electrical conversion—this platform establishes a compact, dual-function architecture for self-powered ultrasonic sensing and imaging.',
+        'Compact ultrasonic devices usually treat wavefront control and wireless energy harvesting in separate, rigid architectures with fixed focal lengths. Drawing on ocular accommodation, we developed Echo-vision, a mechanically reconfigurable prototype that combines a broadband flexible PVDF transducer (1.35 MHz center frequency, 142% &minus;6 dB fractional bandwidth, backed by a tungsten/PDMS damping composite and encapsulated in PDMS), a stretchable PDMS metalens patterned with concentric tungsten/PDMS damping rings, and a 3D-printed mechanical iris.',
+        'The prototype operates sequentially in two modes. In receive-only energy-harvesting mode at 1.5 MHz, lens-focused ultrasound charges five 1,000 &mu;F capacitors to 2.25 V (10 &mu;C/s average charging rate), providing enough power to illuminate a micro-LED and drive a micro-motor; in a companion study, a phase-reversal Fresnel zone plate increased underwater receiver output power by 141% over a conventional zone plate to drive a small propeller. In transmit–receive imaging mode, rotating the iris radially stretches the metalens (stretch ratio 1.0–1.3) to shift the focal length continuously from 10 to 20 mm, enabling raster-scanned pulse-echo reconstructions with ~0.8&lambda; lateral and ~1&lambda; axial resolution.',
       ],
       keyPublicationIds: ['lin2026echovision', 'liu2025fresnel'],
     },
     {
       slug: 'ultrasonic-metasurfaces-holography',
-      title: 'Inverse-Designed Ultrasonic Metasurfaces & Holography',
+      title: 'Ultrasonic Metasurfaces for Holography & Subwavelength Focusing',
       subtitle:
-        'Forward angular-spectrum and genetic-algorithm inverse design for manifold ultrasonic holography and subwavelength focusing.',
+        'High-pixel binary metasurfaces and planar acoustic lenses for underwater holography and subwavelength focusing.',
       summary:
-        'High-pixel binary metasurfaces and inverse-designed planar metalenses for 3D acoustic holography and super-resolution imaging',
+        'High-pixel binary metasurfaces and acoustic metalenses for multi-plane underwater holography and subwavelength focusing',
       status: 'completed',
-      roleLine:
-        'Principal Investigator & Ph.D. Research · Huazhong University of Science and Technology',
+      roleLine: 'Ph.D. Research · Huazhong University of Science and Technology',
       thumbnail: '/projects/manifold-holography.webp',
       thumbnailFit: 'cover',
       bodyHtml: [
-        'Shaping high-frequency ultrasonic fields into complex volumetric patterns or subwavelength focal spots with conventional 3D-printed phase plates is constrained by microfabrication tolerances, acoustic attenuation, single-plane bandwidth limits, and strong super-oscillatory sidelobes. Supported in part as Principal Investigator by the Fundamental Research Funds for the Central Universities, we developed inverse-design frameworks combining <strong>forward angular-spectrum optimization</strong> and <strong>MATLAB–COMSOL genetic algorithms</strong> to engineer ultrathin binary amplitude metasurfaces and planar acoustic metalenses for precision wavefront control.',
-        'Using picosecond-laser-fabricated <strong>high-pixel binary metasurfaces (~90,000 pixels)</strong> and zero-padded angular-spectrum propagation, 3D hydrophone field scans verified diffraction-limited manifold acoustic holography across multiple depths, frequencies, and 3D underwater targets, earning a cover feature in <em>Advanced Materials</em>. Extending these optimization methods to planar, sharp-edge, virtual super-lens, and 3D-printed phase metalenses further realized acoustic bottle beams, sidelobe-suppressed far-field focusing, and super-resolution pulse-echo defect and target imaging across waterborne ultrasonic regimes, highlighted by two <em>Applied Physics Letters</em> Featured Articles.',
+        'Conventional acoustic holography mostly relies on iterative angular-spectrum phase retrieval and 3D-printed phase plates, whereas binary amplitude masks have traditionally struggled to reconstruct multi-depth or multi-frequency fields. To overcome this limitation, we combined forward angular-spectrum propagation (with zero-padding and transfer functions) and genetic-algorithm optimization to design ultrathin binary metasurfaces directly in "0" (solid) and "1" (hole) unit cells without phase-to-amplitude conversion. Fabricated on thin metal sheets via picosecond UV laser cutting (10 &mu;m accuracy, >90,000 pixels with 83 &times; 83 &mu;m&sup2; unit cells), the metasurfaces experimentally projected underwater dual-depth, dual-frequency (2 and 3 MHz), and intricate high-resolution acoustic holograms, and were further extended to 3D underwater target holography.',
+        'Alongside holographic patterning, related studies explored subwavelength ultrasonic focusing and imaging across complementary mechanisms: genetic-algorithm finite-element design of ultrathin aluminum planar metalenses for sidelobe-suppressed focusing (~0.5&lambda; FWHM) and acoustic bottle beams in simulation; 3D-printed phase metalenses for pulse-echo imaging; sharp-edge aperture metalenses (5 MHz) for weak-sidelobe far-field focusing and ~200 &mu;m defect detection; and spatial-spectrum evanescent-wave amplification acting as a lensless virtual super-lens.',
       ],
       keyPublicationIds: [
         'wang2026holography',
