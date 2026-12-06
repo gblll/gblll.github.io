@@ -394,44 +394,97 @@ function isCurrent(href: string): boolean {
     </script>
 
     {
-      import.meta.env.PROD && SITE.cloudflareAnalyticsToken && (
+      import.meta.env.PROD && (SITE.cloudflareAnalyticsToken || SITE.geoStatsEndpoint) && (
         <script
           is:inline
-          type="module"
-          src="https://static.cloudflareinsights.com/beacon.min.js"
-          data-cf-beacon={JSON.stringify({ token: SITE.cloudflareAnalyticsToken })}
-        />
-      )
-    }
-
-    {
-      import.meta.env.PROD && SITE.geoStatsEndpoint && (
-        <script is:inline define:vars={{ geoEndpoint: SITE.geoStatsEndpoint }}>
+          define:vars={{
+            cfToken: SITE.cloudflareAnalyticsToken || '',
+            geoEndpoint: SITE.geoStatsEndpoint || '',
+          }}
+        >
           (function () {
             try {
-              if (location.hostname !== 'gblll.com') return;
-              var sid = '';
+              var KEY = '_gblll_notrack';
+              var showToast = function (msg) {
+                var el = document.createElement('div');
+                el.textContent = msg;
+                el.style.cssText =
+                  'position:fixed;right:16px;bottom:16px;z-index:9999;max-width:340px;padding:10px 14px;border-radius:10px;background:#111827;color:#f9fafb;font-size:13px;line-height:1.45;box-shadow:0 8px 24px rgba(0,0,0,.22);opacity:0;transition:opacity .2s;';
+                document.body.appendChild(el);
+                requestAnimationFrame(function () {
+                  el.style.opacity = '1';
+                });
+                setTimeout(function () {
+                  el.style.opacity = '0';
+                  setTimeout(function () {
+                    el.remove();
+                  }, 250);
+                }, 4000);
+              };
+
+              var params = new URLSearchParams(location.search);
+              var changed = false;
+              if (params.has('notrack')) {
+                try {
+                  localStorage.setItem(KEY, '1');
+                } catch (e) {}
+                params.delete('notrack');
+                changed = true;
+                showToast('已关闭本浏览器访问统计（切换代理节点也生效）');
+              } else if (params.has('track')) {
+                try {
+                  localStorage.removeItem(KEY);
+                } catch (e) {}
+                params.delete('track');
+                changed = true;
+                showToast('已恢复本浏览器访问统计');
+              }
+              if (changed && history && history.replaceState) {
+                var q = params.toString();
+                history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+              }
+
+              var optOut = false;
               try {
-                sid = sessionStorage.getItem('_gs') || '';
-                if (!sid) {
-                  sid = (crypto && crypto.randomUUID)
-                    ? crypto.randomUUID()
-                    : String(Date.now()) + String(Math.random()).slice(2, 10);
-                  sessionStorage.setItem('_gs', sid);
-                }
+                optOut = localStorage.getItem(KEY) === '1';
               } catch (e) {}
-              var body = JSON.stringify({
-                p: location.pathname || '/',
-                r: document.referrer || '',
-                s: sid
-              });
-              if (navigator.sendBeacon) {
-                navigator.sendBeacon(
-                  geoEndpoint,
-                  new Blob([body], { type: 'text/plain;charset=UTF-8' })
-                );
-              } else {
-                fetch(geoEndpoint, { method: 'POST', body: body, keepalive: true }).catch(function () {});
+              if (optOut) return;
+
+              if (cfToken) {
+                var cfScript = document.createElement('script');
+                cfScript.defer = true;
+                cfScript.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+                cfScript.setAttribute('data-cf-beacon', JSON.stringify({ token: cfToken }));
+                document.head.appendChild(cfScript);
+              }
+
+              if (geoEndpoint && location.hostname === 'gblll.com') {
+                var sid = '';
+                try {
+                  sid = sessionStorage.getItem('_gs') || '';
+                  if (!sid) {
+                    sid =
+                      crypto && crypto.randomUUID
+                        ? crypto.randomUUID()
+                        : String(Date.now()) + String(Math.random()).slice(2, 10);
+                    sessionStorage.setItem('_gs', sid);
+                  }
+                } catch (e) {}
+                var body = JSON.stringify({
+                  p: location.pathname || '/',
+                  r: document.referrer || '',
+                  s: sid,
+                });
+                if (navigator.sendBeacon) {
+                  navigator.sendBeacon(
+                    geoEndpoint,
+                    new Blob([body], { type: 'text/plain;charset=UTF-8' })
+                  );
+                } else {
+                  fetch(geoEndpoint, { method: 'POST', body: body, keepalive: true }).catch(
+                    function () {}
+                  );
+                }
               }
             } catch (e) {}
           })();
